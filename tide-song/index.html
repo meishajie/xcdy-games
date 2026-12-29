@@ -14,6 +14,11 @@
 		return !!w && (w.width - win.innerWidth > Math.max(64, w.width * .09) || w.height - win.innerHeight > Math.max(105, w.height * .12));
 	}
 	const external = () => !!(full?.matches || nav.standalone || app?.matches && !smallWindow());
+	function syncBars() {
+		root.classList?.toggle("tide-app", !!(nav.standalone || full?.matches || app?.matches || element()));
+		root.classList?.toggle("tide-bars", /iPhone|iPod/.test(nav.userAgent) && !external() && !element());
+	}
+	syncBars();
 	const request = () => root.requestFullscreen || root.webkitRequestFullscreen || root.webkitRequestFullScreen;
 	const supported = () => !!request() && (root.requestFullscreen ? doc.fullscreenEnabled : doc.webkitFullscreenEnabled) !== false;
 	let timer, limited = false, measured = false;
@@ -46,6 +51,7 @@
 		doc.removeEventListener("visibilitychange", resume);
 	}
 	function changed() {
+		syncBars();
 		if (element() || external()) disarm();
 		clearTimeout(timer);
 		limited = measured = false;
@@ -156,12 +162,12 @@
 <meta name="description" content="和小蓝、阿澈一起游过 6 片海域，挑战 180 关。拨时钟、拼图形、解密码，用数学帮小鲨鱼找回星潮列车。">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <meta name="referrer" content="no-referrer">
-<style>html,body{background:#078abe;margin:0}#splash{z-index:8;color:#fff;background:radial-gradient(at top,#56e8ff,#0571c7 70%,#0c387d);flex-direction:column;justify-content:center;align-items:center;gap:1em;font:700 18px system-ui;display:flex;position:fixed;inset:0}#splash strong{text-shadow:0 .08em #0674bb;letter-spacing:.08em;font-size:clamp(32px,9vmin,100px)}#splash .waiting{visibility:hidden;color:#fff;animation:1ms 10s forwards retry}#splash svg{filter:drop-shadow(0 7px 6px #06469755);width:min(31vw,170px);height:auto}@keyframes retry{to{visibility:visible}}@media (prefers-reduced-motion:no-preference){#splash svg{animation:1.45s ease-in-out infinite alternate dive}@keyframes dive{to{transform:translateY(-.65em)rotate(5deg)}}}</style>
+<style>html,body{background:#078abe;margin:0}:root{--tide-height:100vh}@supports (height:100dvh){:root:not(.tide-app){--tide-height:100dvh}}html.tide-app,html.tide-app body{height:100vh}#splash{height:var(--tide-height);z-index:8;color:#fff;background:radial-gradient(at top,#56e8ff,#0571c7 70%,#0c387d);flex-direction:column;justify-content:center;align-items:center;gap:1em;font:700 18px system-ui;display:flex;position:fixed;inset:0}#splash strong{text-shadow:0 .08em #0674bb;letter-spacing:.08em;font-size:clamp(32px,9vmin,100px)}#splash .waiting{visibility:hidden;color:#fff;animation:1ms 10s forwards retry}#splash svg{filter:drop-shadow(0 7px 6px #06469755);width:min(31vw,170px);height:auto}@keyframes retry{to{visibility:visible}}@media (prefers-reduced-motion:no-preference){#splash svg{animation:1.45s ease-in-out infinite alternate dive}@keyframes dive{to{transform:translateY(-.65em)rotate(5deg)}}}</style>
 <title>星潮奇旅 · 星光列车</title>
-  <script type="module" crossorigin src="./assets/index-D0d6mlgO.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/reading-BTp3bshp.js">
+  <script type="module" crossorigin src="./assets/index-Dlx2xZRp.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/reading-D1xzSQV7.js">
   <link rel="modulepreload" crossorigin href="./assets/three-DCw1Mq3i.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-T4qY8kXJ.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-D3LxPUOG.css">
 </head>
 <body>
 <canvas id="sea" aria-label="小蓝与阿澈的海底世界"></canvas>
