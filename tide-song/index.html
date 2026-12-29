@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0986c3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="星潮奇旅">
+<link rel="manifest" href="./game.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="和小蓝、阿澈一起游过 6 片海域，挑战 180 关。拨时钟、拼图形、解密码，用数学帮小鲨鱼找回星潮列车。">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta name="referrer" content="no-referrer">
+<style>html,body{background:#078abe;margin:0}#splash{z-index:8;color:#fff;background:radial-gradient(at top,#56e8ff,#0571c7 70%,#0c387d);flex-direction:column;justify-content:center;align-items:center;gap:1em;font:700 18px system-ui;display:flex;position:fixed;inset:0}#splash strong{text-shadow:0 .08em #0674bb;letter-spacing:.08em;font-size:clamp(32px,9vmin,100px)}#splash .waiting{visibility:hidden;color:#fff;animation:1ms 10s forwards retry}#splash svg{filter:drop-shadow(0 7px 6px #06469755);width:min(31vw,170px);height:auto}@keyframes retry{to{visibility:visible}}@media (prefers-reduced-motion:no-preference){#splash svg{animation:1.45s ease-in-out infinite alternate dive}@keyframes dive{to{transform:translateY(-.65em)rotate(5deg)}}}</style>
+<title>星潮奇旅 · 星光列车</title>
+  <script type="module" crossorigin src="./assets/index-CR9y8C_1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/reading-CKpYspSN.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-DCw1Mq3i.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-qLl17uTx.css">
+</head>
+<body>
+<canvas id="sea" aria-label="小蓝与阿澈的海底世界"></canvas>
+<div class="vignette"></div>
+<main id="ui"></main>
+<div id="overlay"></div>
+<div id="notice" role="status"></div>
+<div id="splash" role="status"><svg viewBox="0 0 160 94" aria-hidden="true"><defs><linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fffda9"/><stop offset="1" stop-color="#ff941c"/></linearGradient></defs><path d="M90 20Q56 14 38 53Q23 34 11 40Q6 66 27 69Q14 77 20 92Q42 92 46 78Q127 104 134 52Q124 24 90 20Z" fill="url(#shine)" stroke="#fff5c5" stroke-width="4"/><path d="M60 34Q72 49 66 80M78 24Q91 44 85 84" stroke="#fff6d4" stroke-width="8" fill="none"/><circle cx="109" cy="49" r="9" fill="#0b4679"/><circle cx="112" cy="46" r="3" fill="white"/><path d="M113 63Q121 72 127 62" stroke="#9e4316" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#fff" fill="#fff5" stroke-width="3"><circle cx="141" cy="27" r="6"/><circle cx="121" cy="10" r="8"/></g></svg><strong>星潮奇旅</strong><span>正在潜入海底…</span><a class="waiting" href="">等待太久？点这里刷新</a></div>
+<template id="three-license">
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</template>
+</body>
+</html>

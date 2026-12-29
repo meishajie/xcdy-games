@@ -1,0 +1,15 @@
+{
+  "name": "星潮奇旅 · 星光列车",
+  "short_name": "星潮奇旅",
+  "lang": "zh-Hans",
+  "start_url": "./",
+  "scope": "./",
+  "display_override": ["fullscreen", "standalone"],
+  "display": "fullscreen",
+  "background_color": "#078abe",
+  "theme_color": "#0986c3",
+  "icons": [
+    {"src": "./icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "./icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
