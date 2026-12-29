@@ -9,14 +9,28 @@
 	const full = win.matchMedia?.("(display-mode: fullscreen)");
 	const app = win.matchMedia?.("(display-mode: standalone)");
 	const element = () => doc.fullscreenElement || doc.webkitFullscreenElement || doc.webkitCurrentFullScreenElement;
-	const external = () => !!(full?.matches || app?.matches || nav.standalone);
+	function smallWindow() {
+		const w = win.screen;
+		return !!w && (w.width - win.innerWidth > Math.max(64, w.width * .09) || w.height - win.innerHeight > Math.max(105, w.height * .12));
+	}
+	const external = () => !!(full?.matches || nav.standalone || app?.matches && !smallWindow());
 	const request = () => root.requestFullscreen || root.webkitRequestFullscreen || root.webkitRequestFullScreen;
 	const supported = () => !!request() && (root.requestFullscreen ? doc.fullscreenEnabled : doc.webkitFullscreenEnabled) !== false;
-	const label = () => element() ? "退出全屏" : external() ? "" : supported() ? "全屏玩" : "全屏指南";
+	let timer, limited = false, measured = false;
+	function checkSize() {
+		measured = true;
+		const small = !!element() && !external() && smallWindow();
+		if (limited !== small) {
+			limited = small;
+			control.onchange?.();
+		}
+	}
+	const label = () => limited && element() ? "全屏指南" : element() ? "退出全屏" : external() ? "" : supported() ? "全屏玩" : "全屏指南";
 	const control = {
 		element,
 		label,
 		toggle,
+		limited: () => limited,
 		onchange: null
 	};
 	let automatic = true, pending = null, attempts = 0, released = -Infinity;
@@ -33,6 +47,9 @@
 	}
 	function changed() {
 		if (element() || external()) disarm();
+		clearTimeout(timer);
+		limited = measured = false;
+		if (element() && !external() && win.screen) timer = setTimeout(checkSize, 1800);
 		pending?.finish();
 		control.onchange?.();
 	}
@@ -114,6 +131,13 @@
 	}
 	for (const name of ["fullscreenchange", "webkitfullscreenchange"]) doc.addEventListener(name, changed);
 	for (const name of ["fullscreenerror", "webkitfullscreenerror"]) doc.addEventListener(name, error);
+	win.addEventListener?.("resize", () => {
+		if (app?.matches && !element()) control.onchange?.();
+		if (measured && element()) {
+			clearTimeout(timer);
+			timer = setTimeout(checkSize, 450);
+		}
+	});
 	for (const mode of [full, app]) mode?.addEventListener?.("change", changed);
 	if (!external() && !element() && supported()) {
 		for (const name of events) doc.addEventListener(name, first, true);
@@ -134,10 +158,10 @@
 <meta name="referrer" content="no-referrer">
 <style>html,body{background:#078abe;margin:0}#splash{z-index:8;color:#fff;background:radial-gradient(at top,#56e8ff,#0571c7 70%,#0c387d);flex-direction:column;justify-content:center;align-items:center;gap:1em;font:700 18px system-ui;display:flex;position:fixed;inset:0}#splash strong{text-shadow:0 .08em #0674bb;letter-spacing:.08em;font-size:clamp(32px,9vmin,100px)}#splash .waiting{visibility:hidden;color:#fff;animation:1ms 10s forwards retry}#splash svg{filter:drop-shadow(0 7px 6px #06469755);width:min(31vw,170px);height:auto}@keyframes retry{to{visibility:visible}}@media (prefers-reduced-motion:no-preference){#splash svg{animation:1.45s ease-in-out infinite alternate dive}@keyframes dive{to{transform:translateY(-.65em)rotate(5deg)}}}</style>
 <title>星潮奇旅 · 星光列车</title>
-  <script type="module" crossorigin src="./assets/index-CjOh-VHA.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/reading-DVlttxR7.js">
+  <script type="module" crossorigin src="./assets/index-D0d6mlgO.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/reading-BTp3bshp.js">
   <link rel="modulepreload" crossorigin href="./assets/three-DCw1Mq3i.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-BAGCM_IN.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-T4qY8kXJ.css">
 </head>
 <body>
 <canvas id="sea" aria-label="小蓝与阿澈的海底世界"></canvas>
