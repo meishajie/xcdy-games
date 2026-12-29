@@ -4,6 +4,124 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<script>window.tideDisplay=(function startFullscreen(doc = document) {
+	const root = doc.documentElement, win = doc.defaultView, nav = win.navigator;
+	const full = win.matchMedia?.("(display-mode: fullscreen)");
+	const app = win.matchMedia?.("(display-mode: standalone)");
+	const element = () => doc.fullscreenElement || doc.webkitFullscreenElement || doc.webkitCurrentFullScreenElement;
+	const external = () => !!(full?.matches || app?.matches || nav.standalone);
+	const request = () => root.requestFullscreen || root.webkitRequestFullscreen || root.webkitRequestFullScreen;
+	const supported = () => !!request() && (root.requestFullscreen ? doc.fullscreenEnabled : doc.webkitFullscreenEnabled) !== false;
+	const label = () => element() ? "退出全屏" : external() ? "" : supported() ? "全屏玩" : "全屏指南";
+	const control = {
+		element,
+		label,
+		toggle,
+		onchange: null
+	};
+	let automatic = true, pending = null, attempts = 0, released = -Infinity;
+	const events = [
+		"click",
+		"keydown",
+		"pointerup",
+		"touchend"
+	];
+	function disarm() {
+		automatic = false;
+		for (const key of events) doc.removeEventListener(key, first, true);
+		doc.removeEventListener("visibilitychange", resume);
+	}
+	function changed() {
+		if (element() || external()) disarm();
+		pending?.finish();
+		control.onchange?.();
+	}
+	function error() {
+		pending?.finish(false);
+	}
+	function perform(enter) {
+		if (pending) return pending.promise;
+		if (enter && !supported()) return Promise.resolve(false);
+		let settle;
+		const job = {
+			promise: new Promise((resolve) => {
+				settle = resolve;
+			}),
+			finish(ok = true) {
+				if (pending !== job) return;
+				pending = null;
+				clearTimeout(job.timer);
+				const done = enter ? !!(element() || external()) : !element();
+				if (done && enter) disarm();
+				settle(ok && done);
+			}
+		};
+		pending = job;
+		job.timer = setTimeout(() => job.finish(), 1500);
+		try {
+			const leave = doc.exitFullscreen || doc.webkitExitFullscreen || doc.webkitCancelFullScreen;
+			const result = enter ? root.requestFullscreen ? root.requestFullscreen({ navigationUI: "hide" }) : request().call(root) : leave.call(doc);
+			if (result?.then) result.then(() => job.finish(), () => job.finish(false));
+			else if (enter ? element() : !element()) job.finish();
+		} catch {
+			job.finish(false);
+		}
+		return job.promise;
+	}
+	function toggle() {
+		disarm();
+		if (!element() && external()) return Promise.resolve(true);
+		return perform(!element());
+	}
+	function first(e) {
+		if (!automatic || doc.hidden || !e.isTrusted || e.ctrlKey || e.metaKey || e.altKey || e.button > 0) return;
+		if (e.target?.closest?.("input,textarea,select,[contenteditable],a,[data-a=\"full\"],[data-a=\"homeFull\"]")) return;
+		if (e.type === "keydown") {
+			if (e.repeat || ![
+				"Enter",
+				" ",
+				"ArrowUp",
+				"ArrowDown",
+				"ArrowLeft",
+				"ArrowRight",
+				"w",
+				"a",
+				"s",
+				"d",
+				"1",
+				"2",
+				"3"
+			].includes(e.key)) return;
+		} else {
+			if (e.type !== "click" && (e.isPrimary === false || e.target?.tagName !== "CANVAS" && !e.target?.closest?.("#splash"))) return;
+			if (e.timeStamp - released < 350) return;
+			if (e.type !== "click") released = e.timeStamp;
+		}
+		if (pending || element() || external() || !supported()) return;
+		if (++attempts >= 2) disarm();
+		perform(true);
+	}
+	async function resume() {
+		if (!automatic || doc.hidden || pending || element() || external() || !supported()) return;
+		let allowed = nav.userActivation?.isActive;
+		if (!allowed) try {
+			allowed = (await nav.permissions?.query({
+				name: "fullscreen",
+				allowWithoutGesture: true
+			}))?.state === "granted";
+		} catch {}
+		if (allowed && automatic && !doc.hidden && !pending && !element() && !external()) perform(true);
+	}
+	for (const name of ["fullscreenchange", "webkitfullscreenchange"]) doc.addEventListener(name, changed);
+	for (const name of ["fullscreenerror", "webkitfullscreenerror"]) doc.addEventListener(name, error);
+	for (const mode of [full, app]) mode?.addEventListener?.("change", changed);
+	if (!external() && !element() && supported()) {
+		for (const name of events) doc.addEventListener(name, first, true);
+		doc.addEventListener("visibilitychange", resume);
+		resume();
+	} else disarm();
+	return control;
+})(document)</script>
 <meta name="theme-color" content="#0986c3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="星潮奇旅">
@@ -16,10 +134,10 @@
 <meta name="referrer" content="no-referrer">
 <style>html,body{background:#078abe;margin:0}#splash{z-index:8;color:#fff;background:radial-gradient(at top,#56e8ff,#0571c7 70%,#0c387d);flex-direction:column;justify-content:center;align-items:center;gap:1em;font:700 18px system-ui;display:flex;position:fixed;inset:0}#splash strong{text-shadow:0 .08em #0674bb;letter-spacing:.08em;font-size:clamp(32px,9vmin,100px)}#splash .waiting{visibility:hidden;color:#fff;animation:1ms 10s forwards retry}#splash svg{filter:drop-shadow(0 7px 6px #06469755);width:min(31vw,170px);height:auto}@keyframes retry{to{visibility:visible}}@media (prefers-reduced-motion:no-preference){#splash svg{animation:1.45s ease-in-out infinite alternate dive}@keyframes dive{to{transform:translateY(-.65em)rotate(5deg)}}}</style>
 <title>星潮奇旅 · 星光列车</title>
-  <script type="module" crossorigin src="./assets/index-CR9y8C_1.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/reading-CKpYspSN.js">
+  <script type="module" crossorigin src="./assets/index-CjOh-VHA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/reading-DVlttxR7.js">
   <link rel="modulepreload" crossorigin href="./assets/three-DCw1Mq3i.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-qLl17uTx.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-BAGCM_IN.css">
 </head>
 <body>
 <canvas id="sea" aria-label="小蓝与阿澈的海底世界"></canvas>
